@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.SendGrid.HttpClients" Version="11.0.190" />
+        <PackageReference Include="Soenneker.SendGrid.HttpClients" Version="11.0.191" />
         <PackageReference Include="Soenneker.SendGrid.OpenApiClient" Version="11.0.79" />
     </ItemGroup>
 </Project>
