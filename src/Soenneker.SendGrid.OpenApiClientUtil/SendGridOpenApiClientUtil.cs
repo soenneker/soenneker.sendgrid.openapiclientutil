@@ -19,9 +19,10 @@ public sealed class SendGridOpenApiClientUtil : ISendGridOpenApiClientUtil
 
     public SendGridOpenApiClientUtil(ISendGridOpenApiHttpClient httpClientUtil, IConfiguration _)
     {
-        _client = new AsyncSingleton<SendGridOpenApiClient>(async token =>
+        _client = new AsyncSingleton<SendGridOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ISendGridOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
