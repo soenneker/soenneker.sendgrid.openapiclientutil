@@ -15,6 +15,7 @@ namespace Soenneker.SendGrid.OpenApiClientUtil;
 /// <inheritdoc cref="ISendGridOpenApiClientUtil" />
 public sealed class SendGridOpenApiClientUtil : ISendGridOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<SendGridOpenApiClient> _client;
 
     public SendGridOpenApiClientUtil(ISendGridOpenApiHttpClient httpClientUtil, IConfiguration _)
@@ -24,7 +25,7 @@ public sealed class SendGridOpenApiClientUtil : ISendGridOpenApiClientUtil
             var clientProvider = (ISendGridOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
